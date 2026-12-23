@@ -93,6 +93,28 @@ was approximately 2.63 times faster.
 Results depend on hardware, data distribution,
 caching and query characteristics.
 
+To reproduce the comparison with an isolated synthetic dataset,
+run the benchmark script (it does not modify the project's database):
+
+```bash
+docker run --rm educacao-analytics:1.1 python scripts/benchmark_csat.py --valid-rows 1100000 --repetitions 9 --threads 1
+```
+
+The script builds 1,100,000 valid evaluations plus 110,000 invalid
+evaluations in memory, verifies that both queries return identical
+CSAT numerators and denominators for each teacher, warms up both
+queries and alternates their execution order. It reports median
+query times, individual samples, aggregation build time and the
+ratio of detailed to aggregated query time as JSON.
+
+In a separate validation run (DuckDB 2.0.1, Python 3.12.16,
+Linux x86-64, one thread, nine repetitions), the medians were
+5.485 ms and 0.971 ms respectively (5.65× speedup).
+This is not a reproduction of the exact original 2.63× measurement:
+the synthetic distribution and execution environment differ.
+The comparison excludes the one-time aggregation build cost,
+reported separately by the script.
+
 ## Quick Start
 
 Requirements: Git and Docker.
