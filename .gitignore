@@ -33,5 +33,5 @@ profiles.yml
 .DS_Store
 Thumbs.db   
 
-profiles.yml
-!/config/profiles.yml.user.yml
+!/config/profiles.yml
+.user.yml
