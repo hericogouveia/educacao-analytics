@@ -1,0 +1,37 @@
+# Ambientes virtuais
+.venv/
+venv/
+
+# Arquivos temporários Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Bancos de dados locais
+*.duckdb
+*.duckdb.*
+data/*
+
+# Artefatos gerados pelo dbt
+target/
+dbt_packages/
+logs/
+*.log
+
+# Histórico operacional
+monitoring/runs/
+
+# Configurações locais e credenciais
+.env
+.env.*
+!.env.example
+profiles.yml
+.dbt/
+
+# Configurações do editor e sistema operacional
+.vscode/
+.DS_Store
+Thumbs.db   
+
+profiles.yml
+!/config/profiles.yml.user.yml

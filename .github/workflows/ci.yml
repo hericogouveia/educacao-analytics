@@ -1,0 +1,42 @@
+name: Educacao Analytics CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validar-pipeline:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout do repositorio
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Construir imagem Docker
+        run: docker build -t educacao-analytics:ci .
+
+      - name: Validar pipeline
+        run: |
+          mkdir -p monitoring/runs
+
+          docker run --rm \
+            --mount "type=bind,source=$PWD/monitoring/runs,target=/app/monitoring/runs" \
+            educacao-analytics:ci
+
+      - name: Publicar artefatos dbt
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: dbt-artifacts
+          path: monitoring/runs/
+          retention-days: 14

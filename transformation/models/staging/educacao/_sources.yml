@@ -1,0 +1,28 @@
+version: 2
+
+sources:
+  - name: educacao
+    schema: raw
+    description: Dados brutos ingeridos pelo Python.
+
+    tables:
+      - name: professores
+        description: Cadastro de professores.
+
+      - name: turmas
+        description: Cadastro de turmas.
+
+      - name: aulas
+        description: Registro das aulas realizadas.
+
+      - name: avaliacoes
+        description: Avaliações de satisfação das aulas.
+        config:
+          loaded_at_field: loaded_at
+          freshness:
+            warn_after:
+              count: 24
+              period: hour
+            error_after:
+              count: 48
+              period: hour

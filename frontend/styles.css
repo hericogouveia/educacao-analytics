@@ -1,0 +1,162 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f3f6fa;
+    color: #243447;
+}
+
+header {
+    background: #ffffff;
+    padding: 28px 5%;
+    border-bottom: 1px solid #dce3eb;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 25px;
+    color: #0b3c6f;
+}
+
+header p {
+    margin: 6px 0 0;
+    font-size: 14px;
+    color: #64748b;
+}
+
+main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 28px 5%;
+}
+
+#indicadores {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+}
+
+#indicadores article {
+    background: #ffffff;
+    padding: 22px;
+    border: 1px solid #dce3eb;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(11, 60, 111, 0.05);
+}
+
+#indicadores h2 {
+    margin: 0 0 12px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #64748b;
+}
+
+#indicadores span {
+    font-size: 32px;
+    font-weight: 700;
+    color: #0b3c6f;
+}
+
+#indicadores #csat {
+    color: #16836b;
+}
+
+.painel {
+    margin-top: 24px;
+    background: #ffffff;
+    padding: 24px;
+    border: 1px solid #dce3eb;
+    border-radius: 10px;
+}
+
+.painel h2 {
+    margin: 0 0 24px;
+    font-size: 17px;
+    color: #0b3c6f;
+}
+
+.ranking-item {
+    margin-bottom: 20px;
+}
+
+.ranking-rotulo {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+
+.ranking-trilho {
+    height: 12px;
+    background: #e5eaf0;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.ranking-barra {
+    height: 100%;
+    background: #0b3c6f;
+    border-radius: 6px;
+    transition: width 0.5s ease;
+}
+
+.paineis-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 24px;
+    align-items: start;
+}
+
+.paineis-grid .painel {
+    margin-top: 0;
+    min-width: 0;
+}
+
+@media (max-width: 800px) {
+    .paineis-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.grafico-distribuicao {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.coluna-nota {
+    display: grid;
+    gap: 10px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.area-barra {
+    height: 160px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    border-bottom: 1px solid #dce3eb;
+}
+
+.barra-nota {
+    width: 65%;
+    max-width: 64px;
+    background: #8ea5bc;
+    border-radius: 5px 5px 0 0;
+}
+
+.barra-nota.positiva {
+    background: #16836b;
+}
+
+#grafico-evolucao {
+    display: block;
+    width: 100%;
+    height: auto;
+}

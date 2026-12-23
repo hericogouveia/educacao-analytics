@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educação Analytics</title>
+    <script src="app.js" defer></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <h1>Educação Analytics</h1>
+        <p>Monitoramento da satisfação educacional</p>
+    </header>
+
+    <main>
+        <section id="indicadores">
+
+            <article>
+                <h2>Total de avaliações</h2>
+                <span id="total-avaliacoes">--</span>
+            </article>
+
+            <article>
+                <h2>Respostas válidas</h2>
+                <span id="respostas-validas">--</span>
+            </article>
+
+            <article>
+                <h2>Respostas positivas</h2>
+                <span id="respostas-positivas">--</span>
+            </article>
+
+            <article>
+                <h2>CSAT geral</h2>
+                <span id="csat">--</span>
+            </article>
+
+        </section>
+
+        <div class="paineis-grid">
+
+            <section class="painel">
+                <h2>CSAT por professor</h2>
+                <div id="ranking-professores"></div>
+            </section>
+
+            <section class="painel">
+                <h2>CSAT por turma</h2>
+                <div id="ranking-turmas"></div>
+            </section>
+
+        </div>
+
+        <div class="paineis-grid">
+
+            <section class="painel">
+                <h2>Distribuição das notas</h2>
+                <div id="distribuicao" class="grafico-distribuicao"></div>
+            </section>
+
+            <section class="painel">
+                <h2>Evolução mensal do CSAT</h2>
+
+                <canvas id="grafico-evolucao"
+                        width="600"
+                        height="260"
+                        aria-label="Evolução mensal do CSAT">
+                </canvas>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

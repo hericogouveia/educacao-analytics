@@ -1,0 +1,8 @@
+transformation:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('EDUCACAO_DB_PATH') }}"
+      schema: main
+      threads: 1

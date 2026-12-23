@@ -1,0 +1,95 @@
+version: 2
+
+models:
+  - name: dim_professores
+    description: Dimensão de professores.
+
+    columns:
+      - name: professor_id
+        description: Identificador único do professor.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: nome_professor
+        description: Nome do professor.
+        data_tests:
+          - not_null
+
+  - name: dim_turmas
+    description: Dimensão de turmas.
+
+    columns:
+      - name: turma_id
+        description: Identificador único da turma.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: nome_turma
+        description: Nome da turma.
+        data_tests:
+          - not_null
+
+  - name: fct_avaliacoes
+    description: Tabela fato de avaliações de satisfação.
+
+    columns:
+      - name: avaliacao_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: professor_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_professores')
+                field: professor_id
+
+      - name: turma_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_turmas')
+                field: turma_id
+
+      - name: aula_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_educacao__aulas')
+                field: aula_id
+
+      - name: nota
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+                quote: false
+
+      - name: status_avaliacao
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['concluida', 'pendente']
+
+      - name: resposta_valida
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+                quote: false
+
+      - name: resposta_positiva
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+                quote: false

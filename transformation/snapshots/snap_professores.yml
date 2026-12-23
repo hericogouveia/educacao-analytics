@@ -1,0 +1,12 @@
+snapshots:
+  - name: snap_professores
+    description: Histórico de alterações dos professores.
+    relation: source('educacao', 'professores')
+
+    config:
+      schema: historico
+      unique_key: id
+      strategy: check
+      check_cols:
+        - nome
+        - status
