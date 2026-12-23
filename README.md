@@ -1,0 +1,185 @@
+# Educação Analytics
+
+End-to-end Analytics Engineering project for monitoring
+educational customer satisfaction (CSAT).
+
+## Overview
+
+This project demonstrates a reproducible analytics
+pipeline, from synthetic data ingestion to a web-based
+analytical dashboard.
+
+It applies dimensional modeling, incremental processing,
+data quality testing, historical tracking, performance
+optimization and continuous integration.
+
+All educational data is synthetic.
+
+## Technology Stack
+
+- Python 3.12
+- dbt Core
+- DuckDB
+- SQL and Jinja
+- FastAPI
+- HTML, CSS and JavaScript
+- Docker
+- Git and GitHub Actions
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A[Python Data Ingestion] --> B[Raw Data]
+    B --> C[dbt Staging - Silver]
+    C --> D[Intermediate Models]
+    D --> E[Gold Fact and Dimension Tables]
+    C --> F[SCD Type 2 Snapshot]
+    E --> G[Aggregated Tables]
+    E --> H[FastAPI]
+    G --> H
+    H --> I[HTML Dashboard]
+```
+
+## Data Modeling
+
+The transformation layer contains nine dbt models:
+
+- Four staging views
+- One intermediate view
+- Two dimension tables
+- One incremental fact model
+- One aggregated table
+
+A dbt snapshot implements historical tracking of
+teacher attributes using SCD Type 2.
+
+## Business Metrics
+
+CSAT is calculated as the percentage of valid responses
+with a score of 4 or 5.
+
+The demonstration dataset contains:
+
+| Metric | Value |
+|---|---:|
+| Teachers | 6 |
+| Classes | 4 |
+| Lessons | 60 |
+| Evaluations | 600 |
+| Valid responses | 545 |
+| Positive responses | 448 |
+| CSAT | 82.20% |
+
+## Data Quality and Observability
+
+- 22 dbt data tests
+- 7 automated API and frontend availability tests
+- Source freshness validation
+- Referential integrity checks
+- Business rule consistency checks
+- Execution metadata and artifact archival
+- dbt documentation and data lineage
+
+## Performance Optimization
+
+The project includes pre-aggregated analytical tables
+to reduce the cost of recurring analytical queries.
+
+In a local benchmark using approximately 1.1 million
+valid evaluation records, querying the aggregated table
+was approximately 2.63 times faster.
+
+Results depend on hardware, data distribution,
+caching and query characteristics.
+
+## Quick Start
+
+Requirements: Git and Docker.
+
+Clone the repository if you have access:
+
+```bash
+git clone https://github.com/hericogouveia/educacao-analytics.git
+cd educacao-analytics
+```
+
+Build the Docker image:
+
+```bash
+docker build -t educacao-analytics:1.1 .
+```
+
+Run the automated validation pipeline:
+
+```bash
+docker run --rm educacao-analytics:1.1
+```
+
+Start the interactive demonstration:
+
+```bash
+docker run --rm -p 127.0.0.1:8001:8000 educacao-analytics:1.1 python scripts/iniciar_demo.py --host 0.0.0.0
+```
+
+Open the dashboard:
+
+http://localhost:8001/dashboard/
+
+Access the interactive API documentation:
+
+http://localhost:8001/docs
+
+The demonstration creates an isolated temporary
+database and does not modify the development database.
+
+## Project Structure
+
+```text
+educacao-analytics/
+├── api/
+├── config/
+├── docs/
+├── frontend/
+├── ingestion/
+├── scripts/
+├── tests/
+├── transformation/
+│   ├── macros/
+│   ├── models/
+│   ├── snapshots/
+│   ├── tests/
+│   └── dbt_project.yml
+├── .github/workflows/
+├── Dockerfile
+├── requirements.txt
+└── README.md
+```
+
+## Continuous Integration
+
+GitHub Actions builds the Docker image and executes
+the automated validation pipeline.
+
+Execution artifacts are retained for inspection
+and troubleshooting.
+
+## Current Limitations
+
+- The dataset is synthetic.
+- The application is intended for local demonstration.
+- Authentication and authorization are not implemented.
+- Incremental processing relies on source loading
+  timestamps and does not cover all late-arriving
+  data or deletion scenarios.
+- Automated frontend tests verify file availability,
+  not JavaScript execution in a browser.
+- Continuous integration is implemented, but
+  automated production deployment is not.
+
+## Author
+
+Hérico Gouveia
+
+Statistics and Systems Analysis graduate.
+Data Engineering and Analytics Engineering professional.

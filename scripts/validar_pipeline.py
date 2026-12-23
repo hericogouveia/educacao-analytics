@@ -77,11 +77,22 @@ def main():
             temporario
         )
 
-        executar_dbt(
-            ["build", "--exclude", "path:models/example"],
-            "run_results.json",
-            ambiente,
-            temporario
+        executar_dbt(["build"], "run_results.json", ambiente, temporario)
+
+        print("Executando testes de integracao da API...", flush=True)
+
+        subprocess.run(
+            [
+                sys.executable,
+                "-m", "unittest",
+                "discover",
+                "-s", "tests",
+                "-p", "test_*.py",
+                "-v"
+            ],
+            cwd=ROOT,
+            env=ambiente,
+            check=True
         )
 
         print("Pipeline validado com sucesso!")
