@@ -86,9 +86,28 @@ The demonstration dataset contains:
 The project includes pre-aggregated analytical tables
 to reduce the cost of recurring analytical queries.
 
-In a local benchmark using approximately 1.1 million
-valid evaluation records, querying the aggregated table
-was approximately 2.63 times faster.
+### Original local benchmark (2026-12-23)
+
+The original experiment expanded the demonstration fact table using
+`CROSS JOIN range(2000)` in a separate DuckDB database.
+The recorded result was:
+
+| Metric | Observed value |
+|---|---:|
+| Fact rows | 1,206,000 |
+| Valid evaluations | 1,096,000 |
+| Positive evaluations | 900,000 |
+| Aggregated rows | 37 |
+| Detailed query median | 3.7156 ms |
+| Aggregated query median | 1.4146 ms |
+| Speedup | 2.63× |
+| Query results equivalent | Yes |
+
+The original measurements used 10 repetitions. The original
+full timing script was not recovered verbatim; the reproducible
+script below is an independent implementation of the same comparison.
+
+### Reproducible benchmark
 
 Results depend on hardware, data distribution,
 caching and query characteristics.
